@@ -11,13 +11,7 @@ mysqli_close($koneksi);
 <head>
     <meta charset="UTF-8">
     <title>Tes Koneksi Database</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 40px; }
-        h1 { color: #1f3864; }
-        .sukses { background: #e6f4ea; border-left: 5px solid #2e7d32;
-                  padding: 10px; }
-        td { padding: 4px 16px 4px 0; }
-    </style>
+   
 </head>
 <body>
     <h1>Tes Koneksi Database</h1>
