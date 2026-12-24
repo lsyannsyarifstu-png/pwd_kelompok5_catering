@@ -48,6 +48,7 @@ require_once "koneksi.php";
                 </select>
             </div>
             <div>
+            <br><br>
                 <label for="metode">Metode Pembayaran</label>
                 <select id="metode" name="metode" required>
                     <option value="Tunai">Tunai</option>
@@ -56,6 +57,7 @@ require_once "koneksi.php";
                     <option value="E-Wallet">E-Wallet</option>
                 </select>
             </div>
+            <br><br>
 
         <button type="submit">Simpan Transaksi</button>
     </form>
