@@ -1,16 +1,11 @@
 <?php
-require_once "auth.php";
 require_once "koneksi.php";
-
-$judul_halaman = "Tambah Menu - Catering Hijau";
-$menu_aktif = "menu";
-require_once "header.php";
 ?>
 
-<div class="card" style="max-width: 640px; margin: 0 auto;">
+<div style="max-width: 640px; margin: 0 auto;">
     <h1>Tambah Menu</h1>
 
-    <form action="proses_menu.php" method="post" class="form-validasi">
+    <form action="proses_menu.php" method="post">
         <label for="nama_menu">Nama Menu</label>
         <input type="text" id="nama_menu" name="nama_menu" maxlength="100" required>
 
@@ -32,12 +27,12 @@ require_once "header.php";
         <textarea id="deskripsi" name="deskripsi" rows="3"></textarea>
 
         <div style="margin-top: 16px;">
-            <button type="submit" class="btn">Simpan</button>
-            <a href="data_menu.php" class="btn btn-secondary">Batal</a>
+            <button type="submit">Simpan</button>
+            <a href="data_menu.php">Batal</a>
         </div>
     </form>
 </div>
 
 <?php
-require_once "footer.php";
+
 ?>
