@@ -13,21 +13,6 @@ $pelanggan = mysqli_query($koneksi, "SELECT id, nama_pelanggan, no_hp, alamat FR
     <title>Buat Pesanan - Hera Catering</title>
 </head>
 <body>
-    <header>
-        <a href="index.php"><img src="images/logo.jpg" alt="Logo Hera Catering" width="70">Hera Catering</a>
-        <nav>
-            <a href="index.php">Dashboard</a>
-            <a href="form_transaksi.php">Buat Pesanan</a>
-            <a href="data_menu.php">Menu</a>
-            <a href="data_transaksi.php">Riwayat Pesanan</a>
-        </nav>
-        <div>
-            <?php echo htmlspecialchars($_SESSION["nama_lengkap"]); ?>
-            <form action="logout.php" method="post" onsubmit="return confirm('Yakin ingin keluar?');">
-                <button type="submit">Logout</button>
-            </form>
-        </div>
-    </header>
     <hr>
     <main>
         <h1>Buat Pesanan Baru</h1>
