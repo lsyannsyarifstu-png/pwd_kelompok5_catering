@@ -67,7 +67,7 @@ $pesan = isset($_GET["pesan"]) ? $_GET["pesan"] : "";
         </div>
 
         <?php if ($pesan === "gagal") { ?>
-            <p class="gagal">Gagal menyimpan pesanan. Periksa kembali data pelanggan dan menu yang dipilih.</p>
+            <p class="gagal">Gagal menyimpan pesanan! Periksa kembali data pelanggan dan menu yang dipilih.</p>
         <?php } elseif ($pesan === "tanggal_lewat") { ?>
             <p class="gagal">Tanggal pengantaran tidak boleh kurang dari hari ini.</p>
         <?php } elseif ($pesan === "tunai_kurang") { ?>
