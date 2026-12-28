@@ -78,75 +78,16 @@ $pelanggan = mysqli_query($koneksi, "SELECT id, nama_pelanggan, no_hp, alamat FR
                          data-alamat="<?php echo htmlspecialchars($p["alamat"]); ?>"></div>
                 <?php } ?>
             </div>
-<<<<<<< Updated upstream
             <div>
             <br><br>
                 <label for="metode">Metode Pembayaran</label>
-=======
-
-            <input type="hidden" id="id_pelanggan_terpilih" name="id_pelanggan_terpilih" value="">
-
-            <p>
-                <label for="nama_pelanggan">Nama Pelanggan / Atas Nama</label><br>
-                <input type="text" id="nama_pelanggan" name="nama_pelanggan" maxlength="100" required>
-                <div id="rekomendasi_pelanggan"></div>
-                <div id="info_pelanggan" hidden>
-                    <span id="teks_info_pelanggan"></span>
-                    <button type="button" id="reset_pelanggan">Ganti</button>
-                </div>
-            </p>
-
-            <p>
-                <label for="no_hp">Nomor HP (hanya angka)</label><br>
-                <input type="text" id="no_hp" name="no_hp" maxlength="20" required>
-            </p>
-
-            <p>
-                <label for="tanggal_pengantaran">Tanggal Pengantaran</label><br>
-                <input type="date" id="tanggal_pengantaran" name="tanggal_pengantaran" required>
-                <small>Hari: <strong id="hari_pengantaran">-</strong></small>
-            </p>
-
-            <p>
-                <label for="jam_pengantaran">Jam Pengantaran</label><br>
-                <input type="time" id="jam_pengantaran" name="jam_pengantaran" required>
-            </p>
-
-            <p>
-                <label for="alamat_pengantaran">Alamat Pengantaran</label><br>
-                <textarea id="alamat_pengantaran" name="alamat_pengantaran" rows="3" required></textarea>
-            </p>
-
-            <hr>
-
-            <!-- BAGIAN 3: PEMBAYARAN -->
-            <h2>3. Pembayaran</h2>
-            <p id="pesan_aturan">Pilih tanggal pengantaran. Pengantaran hari yang sama wajib bayar lunas.</p>
-            <p>Total Harga: <strong id="total_harga">Rp 0</strong></p>
-            <p id="ringkasan_dp">Bayar Sekarang: Rp 0 (Lunas)</p>
-
-            <p>
-                <label for="cara_bayar">Skema Pembayaran</label><br>
-                <select id="cara_bayar" name="cara_bayar">
-                    <option value="Lunas">Bayar Lunas (100%)</option>
-                    <option value="DP">DP 30%</option>
-                </select>
-            </p>
-
-            <p>
-                <label for="metode">Metode Pembayaran</label><br>
->>>>>>> Stashed changes
                 <select id="metode" name="metode" required>
                     <option value="Tunai">Tunai</option>
                     <option value="Transfer Bank">Transfer Bank</option>
                     <option value="QRIS">QRIS</option>
                     <option value="E-Wallet">E-Wallet</option>
                 </select>
-<<<<<<< Updated upstream
             </div>
-=======
-            </p>
->>>>>>> Stashed changes
 
             <div id="blok_tunai">
                 <p>
