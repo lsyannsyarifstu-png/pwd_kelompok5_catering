@@ -1,29 +1,23 @@
-<?php
-$menu_aktif = $menu_aktif ?? "";
-?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($judul_halaman ?? "Sistem Manajemen Catering"); ?></title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <header class="topbar">
-        <a href="index.php" class="brand">Catering Hijau</a>
+<header class="navbar no-print">
+        <div class="navbar-logo">
+            <img src="img/logo.jpg" alt="Logo Catering Berkah">
+            <span>Catering Berkah</span>
+        </div>
+
         <nav>
-            <a href="index.php" class="<?= $menu_aktif === "dashboard" ? "active" : ""; ?>">Dashboard</a>
-            <a href="data_transaksi.php" class="<?= $menu_aktif === "transaksi" ? "active" : ""; ?>">Riwayat Pesanan</a>
-            <a href="data_menu.php" class="<?= $menu_aktif === "menu" ? "active" : ""; ?>">Menu</a>
-            <a href="laporan.php" class="<?= $menu_aktif === "laporan" ? "active" : ""; ?>">Laporan</a>
+            <ul class="menu">
+                <li><a href="index.php">Dashboard</a></li>
+                <li><a href="form_transaksi.php" >Buat Pesanan</a></li>
+                <li><a href="data_menu.php">Data Menu</a></li>
+                <li><a href="data_transaksi.php">Riwayat Pesanan</a></li>
+                <li><a href="laporan.php">Laporan</a></li>
+            </ul>
         </nav>
-        <div class="user-info">
-            <span><?= htmlspecialchars($_SESSION["nama_lengkap"] ?? $_SESSION["username"] ?? ""); ?></span>
-            <form action="logout.php" method="post" style="display:inline;"
-                  onsubmit="return confirm('Yakin ingin keluar?');">
-                <button type="submit" class="btn btn-secondary btn-sm">Logout</button>
+
+        <div class="navbar-user">
+            <span>Halo, <b><?php echo htmlspecialchars($nama_user); ?></b></span>
+            <form action="logout.php" method="post" class="form-inline-btn" onsubmit="return confirm('Yakin ingin logout?');">
+                <button type="submit" class="btn btn-merah btn-sm">Logout</button>
             </form>
         </div>
     </header>
-    <main class="container">
