@@ -214,4 +214,8 @@ $pesan = isset($_GET["pesan"]) ? $_GET["pesan"] : "";
 <script src="js/script.js"></script>
 </body>
 </html>
+<<<<<<< HEAD
 <?php mysqli_close($koneksi); ?>
+=======
+<?php mysqli_close($koneksi); ?>
+>>>>>>> d8cfb8330fcd938a147171c8c760d70e4d14d77c
