@@ -5,21 +5,21 @@ require_once "koneksi.php";
 $nama_user = isset($_SESSION["nama_lengkap"]) ? $_SESSION["nama_lengkap"] : "Admin";
 
 $pelanggan_list = array();
-$res_pelanggan = mysqli_query($koneksi, "SELECT id, nama_pelanggan, no_hp, alamat FROM pelanggan ORDER BY nama_pelanggan ASC");
-if ($res_pelanggan) {
-    while ($row = mysqli_fetch_assoc($res_pelanggan)) {
+$result_pelanggan = mysqli_query($koneksi, "SELECT id, nama_pelanggan, no_hp, alamat FROM pelanggan ORDER BY nama_pelanggan ASC");
+if ($result_pelanggan) {
+    while ($row = mysqli_fetch_assoc($result_pelanggan)) {
         $pelanggan_list[] = $row;
     }
-    mysqli_free_result($res_pelanggan);
+    mysqli_free_result($result_pelanggan);
 }
 
 $menu_list = array();
-$res_menu = mysqli_query($koneksi, "SELECT id, nama_menu, harga, satuan, deskripsi FROM menu ORDER BY nama_menu ASC");
-if ($res_menu) {
-    while ($row = mysqli_fetch_assoc($res_menu)) {
+$result_menu = mysqli_query($koneksi, "SELECT id, nama_menu, harga, satuan, deskripsi FROM menu ORDER BY nama_menu ASC");
+if ($result_menu) {
+    while ($row = mysqli_fetch_assoc($result_menu)) {
         $menu_list[] = $row;
     }
-    mysqli_free_result($res_menu);
+    mysqli_free_result($result_menu);
 }
 
 $hari_ini = date("Y-m-d");
