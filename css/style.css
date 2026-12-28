@@ -50,7 +50,7 @@
     color: #c0392b;
 }
 
-/* Tampilan Responsif */
+/* Tampilan Responsife */
 @media (max-width: 768px) {
     .grid-3, .grid-2, .menu-grid { grid-template-columns: 1fr; }
 }
