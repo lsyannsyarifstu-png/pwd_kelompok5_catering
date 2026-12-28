@@ -2,10 +2,9 @@
 require_once "auth.php";
 require_once "koneksi.php";
 
-$judul_halaman = "Data Menu - Catering Hijau";
-$menu_aktif = "menu";
-$status = $_GET["status"] ?? "";
-$cari = trim($_GET["cari"] ?? "");
+$nama_user = isset($_SESSION["nama_lengkap"]) ? $_SESSION["nama_lengkap"] : "Admin";
+$status = isset($_GET["status"]) ? $_GET["status"] : "";
+$cari = isset($_GET["cari"]) ? trim($_GET["cari"]) : "";
 
 if ($cari !== "") {
     $kata = "%" . $cari . "%";
@@ -23,80 +22,120 @@ if ($cari !== "") {
             ORDER BY id DESC";
     $hasil = mysqli_query($koneksi, $sql);
 }
-
-require_once "header.php";
 ?>
-
-<div class="card">
-    <div class="page-header">
-        <div>
-            <h1>Data Menu Catering</h1>
-            <p class="subtitle">Kelola daftar menu, harga, dan satuan yang tersedia.</p>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Menu - Catering Berkah</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar no-print">
+        <div class="navbar-logo">
+            <img src="img/logo.jpg" alt="Logo Catering Berkah">
+            <span>Catering Berkah</span>
         </div>
-        <a href="form_menu.php" class="btn">+ Tambah Menu</a>
-    </div>
 
-    <?php if ($status === "added") { ?>
-        <div class="alert alert-info">Menu berhasil ditambahkan.</div>
-    <?php } elseif ($status === "updated") { ?>
-        <div class="alert alert-info">Menu berhasil diperbarui.</div>
-    <?php } elseif ($status === "deleted") { ?>
-        <div class="alert alert-info">Menu berhasil dihapus.</div>
-    <?php } ?>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.php">Dashboard</a></li>
+                <li><a href="form_transaksi.php">Buat Pesanan</a></li>
+                <li><a href="data_menu.php" class="aktif">Data Menu</a></li>
+                <li><a href="data_transaksi.php">Riwayat Pesanan</a></li>
+                <li><a href="laporan.php">Laporan</a></li>
+            </ul>
+        </nav>
 
-    <form action="data_menu.php" method="get" class="search-bar">
-        <input type="text" id="cari" name="cari" value="<?= htmlspecialchars($cari); ?>" placeholder="Cari nama menu...">
-        <button type="submit" class="btn">Cari</button>
-        <?php if ($cari !== "") { ?>
-            <a href="data_menu.php" class="btn btn-secondary">Reset</a>
-        <?php } ?>
-    </form>
+        <div class="navbar-user">
+            <span>Halo, <b><?php echo htmlspecialchars($nama_user); ?></b></span>
+            <form action="logout.php" method="post" class="form-inline-btn" onsubmit="return confirm('Yakin ingin logout?');">
+                <button type="submit" class="btn btn-merah btn-sm">Logout</button>
+            </form>
+        </div>
+    </header>
 
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Nama Menu</th>
-                    <th>Harga</th>
-                    <th>Satuan</th>
-                    <th>Deskripsi</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if (mysqli_num_rows($hasil) === 0) { ?>
-                    <tr>
-                        <td colspan="6" class="empty-state">Menu tidak ditemukan.</td>
-                    </tr>
-                <?php } else { ?>
-                    <?php $no = 1; ?>
-                    <?php while ($data = mysqli_fetch_assoc($hasil)) { ?>
-                    <tr>
-                        <td><?= $no++; ?></td>
-                        <td><strong><?= htmlspecialchars($data["nama_menu"]); ?></strong></td>
-                        <td class="rupiah" data-nilai="<?= htmlspecialchars($data["harga"]); ?>">
-                            Rp <?= htmlspecialchars($data["harga"]); ?>
-                        </td>
-                        <td><?= htmlspecialchars($data["satuan"]); ?></td>
-                        <td><?= htmlspecialchars($data["deskripsi"]); ?></td>
-                        <td>
-                            <a href="edit_menu.php?id=<?= (int) $data["id"]; ?>" class="btn btn-sm">Edit</a>
-                            <form action="hapus_menu.php" method="post" style="display:inline;"
-                                  onsubmit="return confirm('Yakin ingin menghapus menu ini?');">
-                                <input type="hidden" name="id" value="<?= (int) $data["id"]; ?>">
-                                <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
-                            </form>
-                        </td>
-                    </tr>
-                    <?php } ?>
+    <main class="container">
+        <section class="kartu">
+            <div class="baris-judul">
+                <div>
+                    <h1>Data Menu Catering</h1>
+                    <p>Kelola daftar menu, harga, dan satuan.</p>
+                </div>
+                <a href="form_menu.php" class="btn">+ Tambah Menu</a>
+            </div>
+
+            <?php if ($status === "added") { ?>
+                <p class="sukses">Menu berhasil ditambahkan.</p>
+            <?php } elseif ($status === "updated") { ?>
+                <p class="sukses">Menu berhasil diperbarui.</p>
+            <?php } elseif ($status === "deleted") { ?>
+                <p class="sukses">Menu berhasil dihapus.</p>
+            <?php } ?>
+
+            <form action="data_menu.php" method="get" class="form-cari">
+                <input type="text" id="cari" name="cari" value="<?php echo htmlspecialchars($cari); ?>" placeholder="Cari nama menu...">
+                <button type="submit" class="btn">Cari</button>
+                <?php if ($cari !== "") { ?>
+                    <a href="data_menu.php" class="btn btn-abu">Reset</a>
                 <?php } ?>
-            </tbody>
-        </table>
-    </div>
-</div>
+            </form>
 
+            <div class="tabel-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Menu</th>
+                            <th>Harga</th>
+                            <th>Satuan</th>
+                            <th>Deskripsi</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if (!$hasil || mysqli_num_rows($hasil) === 0) { ?>
+                            <tr>
+                                <td colspan="6" class="teks-tengah">Menu tidak ditemukan.</td>
+                            </tr>
+                        <?php } else { ?>
+                            <?php $no = 1; ?>
+                            <?php while ($data = mysqli_fetch_assoc($hasil)) { ?>
+                            <tr>
+                                <td><?php echo $no++; ?></td>
+                                <td><b><?php echo htmlspecialchars($data["nama_menu"]); ?></b></td>
+                                <td>Rp <?php echo number_format((float) $data["harga"], 0, ",", "."); ?></td>
+                                <td><?php echo htmlspecialchars($data["satuan"]); ?></td>
+                                <td><?php echo htmlspecialchars($data["deskripsi"]); ?></td>
+                                <td>
+                                    <a href="edit_menu.php?id=<?php echo (int) $data["id"]; ?>" class="btn btn-sm">Edit</a>
+                                    <form action="hapus_menu.php" method="post" class="form-inline-btn"
+                                          onsubmit="return confirm('Yakin ingin menghapus menu ini?');">
+                                        <input type="hidden" name="id" value="<?php echo (int) $data["id"]; ?>">
+                                        <button type="submit" class="btn btn-merah btn-sm">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <?php } ?>
+                        <?php } ?>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer no-print">
+        <p>&copy; 2026 Catering Berkah - Sistem Pemesanan Catering</p>
+    </footer>
+</body>
+</html>
 <?php
-mysqli_free_result($hasil);
-require_once "footer.php";
+if ($hasil) {
+    mysqli_free_result($hasil);
+}
+if (isset($stmt)) {
+    mysqli_stmt_close($stmt);
+}
+mysqli_close($koneksi);
 ?>
