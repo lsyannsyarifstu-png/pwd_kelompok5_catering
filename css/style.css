@@ -1,128 +1,38 @@
-/* Card buat Section */
-.kartu {
-    background-color: #ffffff;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 20px;
-}
+/* Tata Letak Grid (Form Pelanggan, Pembayaran dan Card Menu) */
+.grid-2, .grid-3, .menu-grid { display: grid; gap: 14px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.menu-grid { grid-template-columns: repeat(4, 1fr); margin-top: 12px; }
 
-.baris-judul {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 16px;
-}
-
-.baris-tombol {
-    display: flex;
-    gap: 8px;
-    margin-top: 16px;
-}
-
-/* Grid Card Menu*/
-.menu-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
-    margin-top: 12px;
-}
-
+/* Card Pilihan Menu untuk Form Transaksi */
 .menu-card {
     background-color: #f8fbf9;
     border: 1px solid #ccc;
     border-radius: 6px;
-    padding: 12px;
+    padding: 14px;
 }
 
-.menu-card-pilih:hover {
-    background-color: #e6f4ea;
-    border-color: #1b5e20;
-}
+.menu-card-klik:hover { background-color: #e6f4ea; border-color: #1b5e20; }
+.menu-card h3 { font-size: 15px; margin-bottom: 4px; }
+.deskripsi-menu { font-size: 12px; color: #555; margin-bottom: 8px; }
+.harga-menu { color: #1b5e20; font-weight: bold; font-size: 14px; }
 
-.menu-card h3 {
-    font-size: 15px;
-    margin-bottom: 4px;
-}
+/* Input Jumlah Menu & Filter Select Riwayat */
+.input-jumlah { width: 80px; }
+.form-cari select { width: auto; min-width: 180px; }
 
-.deskripsi-menu {
-    font-size: 12px;
-    color: #555;
-    margin-bottom: 8px;
-}
+/* Kolom Tabel Ringkas (Riwayat Pesanan) */
+.kolom-kecil { text-align: center; white-space: nowrap; width: 1%; }
 
-.harga-menu {
-    color: #1b5e20;
-    font-weight: bold;
-    font-size: 14px;
-}
-
-/* Tabel Menu yang Dipilih */
-.tabel-wrap {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 8px;
-}
-
-th, td {
-    border: 1px solid #999;
-    padding: 8px 10px;
-    text-align: left;
-    font-size: 14px;
-}
-
-th {
-    background-color: #1b5e20;
-    color: #ffffff;
-}
-
-.input-jumlah {
-    width: 80px;
-}
-
-/* Grid Form Pelanggan (Card 2) & Pembayaran (Card 3) */
-.grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-}
-
-.grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-}
-
-label {
-    display: block;
+/* Kotak Catatan, Total Bayar & Label Dibatalkan */
+.catatan-box {
+    background-color: #fff8e1;
+    border-left: 5px solid #f59e0b;
+    padding: 10px;
     margin-top: 12px;
-    margin-bottom: 4px;
-    font-weight: bold;
-    font-size: 14px;
+    margin-bottom: 14px;
 }
 
-input[type="text"],
-input[type="password"],
-input[type="number"],
-input[type="date"],
-input[type="time"],
-select,
-textarea {
-    width: 100%;
-    padding: 8px 10px;
-    border: 1px solid #999;
-    border-radius: 6px;
-    font-size: 14px;
-    font-family: Arial, sans-serif;
-}
-
-/* Kotak Ringkasan Total & Kembalian */
 .kotak-total {
     background-color: #f3f8f4;
     border: 1px solid #ccc;
@@ -131,56 +41,16 @@ textarea {
     text-align: right;
 }
 
-/* Tombol & Pesan Gagal */
-.btn {
-    display: inline-block;
-    padding: 8px 16px;
-    background-color: #1b5e20;
-    color: #ffffff;
-    border: none;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.btn:hover {
-    background-color: #2e7d32;
-}
-
-.btn-abu {
-    background-color: #666666;
-}
-
-.btn-abu:hover {
-    background-color: #444444;
-}
-
-.btn-merah {
-    background-color: #b03a48;
-}
-
-.btn-merah:hover {
-    background-color: #8f2e3a;
-}
-
-.btn-sm {
-    padding: 5px 10px;
-    font-size: 13px;
-}
-
-.gagal {
+.label-merah {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
     background-color: #fdecea;
-    border-left: 5px solid #c0392b;
-    padding: 10px;
-    margin-bottom: 14px;
+    color: #c0392b;
 }
 
-/* Responsive untuk Layar Kecil (Modul 4) */
+/* Tampilan Responsif */
 @media (max-width: 768px) {
-    .grid-3,
-    .grid-2,
-    .menu-grid {
-        grid-template-columns: 1fr;
-    }
+    .grid-3, .grid-2, .menu-grid { grid-template-columns: 1fr; }
 }
