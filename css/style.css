@@ -1,3 +1,8 @@
+/* Tata Letak Grid (Form Pelanggan, Pembayaran dan Card Menu) */
+/* Tambahan CSS oleh Anggota 2 (Fitur Menu) */
+/* Aturan dasar, navbar, kartu, tombol, tabel, dan footer sudah dibuat oleh Anggota 1 */
+
+/* Menyamakan tampilan dropdown dan textarea pada form_menu.php dan edit_menu.php */
 select, textarea {
     width: 100%;
     padding: 8px 10px;
@@ -191,3 +196,38 @@ th { background-color: #1b5e20; color: #fff; }
 @media (max-width: 480px) {
     .navbar { flex-direction: column; align-items: flex-start; }
 }
+/* Header & Navigasi (Navbar) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 28px;
+    background-color: #1b5e20;
+    color: #fff;
+}
+
+.navbar-logo, .navbar-user, .menu, .baris-judul, .baris-tombol, .form-cari, .nota-baris {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-logo { font-size: 20px; font-weight: bold; }
+.navbar-logo img { width: 36px; height: 36px; border-radius: 6px; }
+.navbar-user { font-size: 14px; }
+
+.menu { list-style: none; flex-wrap: wrap; gap: 16px; }
+.menu a { color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 4px; }
+.menu a:hover, .menu a.aktif { background-color: #2e7d32; }
+
+/* Halaman Nota Pesanan (Cetak nota) */
+.nota-header { text-align: center; border-bottom: 1px solid #ccc; padding-bottom: 12px; margin-bottom: 16px; }
+.nota-bagian { margin-bottom: 10px; }
+.nota-baris { justify-content: space-between; margin-bottom: 6px; }
+/* Pengaturan Cetak Nota */
+@media print {
+    .no-print { display: none; }
+}
+.menu a:hover, .menu a.aktif { background-color: #2e7d32; }
