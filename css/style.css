@@ -1,4 +1,17 @@
-﻿/* Tata Letak Grid (Form Pelanggan, Pembayaran dan Card Menu) */
+﻿﻿/* Tata Letak Grid (Form Pelanggan, Pembayaran dan Card Menu) */
+/* Tambahan CSS oleh Anggota 2 (Fitur Menu) */
+/* Aturan dasar, navbar, kartu, tombol, tabel, dan footer sudah dibuat oleh Anggota 1 */
+
+/* Menyamakan tampilan dropdown dan textarea pada form_menu.php dan edit_menu.php */
+select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #999;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+/* Tata Letak Grid (Form Pelanggan, Pembayaran dan Card Menu) */
 .grid-2, .grid-3, .menu-grid { display: grid; gap: 14px; }
 .grid-2 { grid-template-columns: repeat(2, 1fr); }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
@@ -217,3 +230,4 @@ th { background-color: #1b5e20; color: #fff; }
 @media print {
     .no-print { display: none; }
 }
+.menu a:hover, .menu a.aktif { background-color: #2e7d32; }
