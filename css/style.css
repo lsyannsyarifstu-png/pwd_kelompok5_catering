@@ -1,0 +1,12 @@
+/* Tambahan CSS oleh Anggota 2 (Fitur Menu) */
+/* Aturan dasar, navbar, kartu, tombol, tabel, dan footer sudah dibuat oleh Anggota 1 */
+
+/* Menyamakan tampilan dropdown dan textarea pada form_menu.php dan edit_menu.php */
+select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #999;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
