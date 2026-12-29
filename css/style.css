@@ -10,3 +10,188 @@ select, textarea {
     font-size: 14px;
     font-family: Arial, sans-serif;
 }
+/* Tata Letak Grid (Form Pelanggan, Pembayaran dan Card Menu) */
+.grid-2, .grid-3, .menu-grid { display: grid; gap: 14px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.menu-grid { grid-template-columns: repeat(4, 1fr); margin-top: 12px; }
+
+/* Card Pilihan Menu untuk Form Transaksi */
+.menu-card {
+    background-color: #f8fbf9;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 14px;
+}
+
+.menu-card-klik:hover { background-color: #e6f4ea; border-color: #1b5e20; }
+.menu-card h3 { font-size: 15px; margin-bottom: 4px; }
+.deskripsi-menu { font-size: 12px; color: #555; margin-bottom: 8px; }
+.harga-menu { color: #1b5e20; font-weight: bold; font-size: 14px; }
+
+/* Input Jumlah Menu & Filter Select Riwayat */
+.input-jumlah { width: 80px; }
+.form-cari select { width: auto; min-width: 180px; }
+
+/* Kolom Tabel Ringkas (Riwayat Pesanan) */
+.kolom-kecil { text-align: center; white-space: nowrap; width: 1%; }
+
+/* Kotak Catatan, Total Bayar & Label Dibatalkan */
+.catatan-box {
+    background-color: #fff8e1;
+    border-left: 5px solid #f59e0b;
+    padding: 10px;
+    margin-top: 12px;
+    margin-bottom: 14px;
+}
+
+.kotak-total {
+    background-color: #f3f8f4;
+    border: 1px solid #ccc;
+    padding: 12px;
+    margin-top: 14px;
+    text-align: right;
+}
+
+.label-merah {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    background-color: #fdecea;
+    color: #c0392b;
+}
+
+/* Tampilan Responsife */
+@media (max-width: 768px) {
+    .grid-3, .grid-2, .menu-grid { grid-template-columns: 1fr; }
+}
+
+/* Pengaturan Dasar Halaman */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f8f4;
+    color: #222;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: #1b5e20;
+    margin-bottom: 10px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 18px 0;
+}
+
+
+
+/* Wadah Konten Utama & Kartu */
+.container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+
+.kartu, .kotak-login, .nota-box {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.kartu-form { max-width: 600px; margin: 0 auto 20px; }
+.baris-judul { justify-content: space-between; flex-wrap: wrap; margin-bottom: 16px; }
+.baris-tombol { margin-top: 16px; }
+
+/* Tata Letak Grid Dashboard (4 Kolom) */
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+.kotak-info {
+    background-color: #f8fbf9;
+    border: 1px solid #ccc;
+    border-left: 5px solid #1b5e20;
+    border-radius: 6px;
+    padding: 14px;
+}
+
+.label-info { font-size: 13px; color: #555; font-weight: bold; }
+.angka-info { font-size: 20px; font-weight: bold; color: #1b5e20; margin: 4px 0; }
+
+/* Formulir & Kolom Input (Login & Pencarian Laporan) */
+label { display: block; margin: 12px 0 4px; font-weight: bold; font-size: 14px; }
+
+input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #999;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+.form-cari { flex-wrap: wrap; margin-bottom: 16px; }
+.form-cari input { width: auto; min-width: 180px; }
+.form-inline-btn { display: inline; }
+
+/* Tombol Aksi */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #1b5e20;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn:hover { background-color: #2e7d32; }
+.btn-abu { background-color: #666; }
+.btn-abu:hover { background-color: #444; }
+.btn-merah { background-color: #b03a48; }
+.btn-merah:hover { background-color: #8f2e3a; }
+.btn-sm { padding: 5px 10px; font-size: 13px; }
+.btn-blok { width: 100%; margin-top: 16px; padding: 10px; }
+
+/* Tabel Data  */
+.tabel-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { border: 1px solid #999; padding: 8px 10px; text-align: left; font-size: 14px; }
+th { background-color: #1b5e20; color: #fff; }
+
+/* Pesan Notifikasi & Label Status */
+.sukses, .gagal { padding: 10px; margin-bottom: 14px; }
+.sukses { background-color: #e6f4ea; border-left: 5px solid #2e7d32; }
+.gagal { background-color: #fdecea; border-left: 5px solid #c0392b; }
+
+.label-hijau, .label-kuning {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.label-hijau { background-color: #e6f4ea; color: #2e7d32; }
+.label-kuning { background-color: #fff8e1; color: #b45309; }
+.teks-tengah { text-align: center; margin-top: 14px; }
+
+/* Halaman Login */
+.kotak-login { max-width: 400px; margin: 50px auto; padding: 24px; }
+.login-header { text-align: center; margin-bottom: 16px; }
+.login-header img { width: 72px; height: 72px; border-radius: 8px; margin-bottom: 8px; }
+
+
+/* Tampilan Responsif */
+@media (max-width: 768px) {
+    .grid-4 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    .navbar { flex-direction: column; align-items: flex-start; }
+}

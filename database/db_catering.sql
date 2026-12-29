@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS menu (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nama_menu VARCHAR(100) NOT NULL,
     harga DECIMAL(12,2) NOT NULL,
-    satuan VARCHAR(20) NOT NULL,
+    satuan ENUM('Box', 'Porsi', 'Paket', 'Buah', 'Tray', 'Pcs', 'Cup') NOT NULL,
     deskripsi TEXT
 );
 
@@ -24,7 +24,6 @@ CREATE TABLE IF NOT EXISTS pelanggan (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nama_pelanggan VARCHAR(100) NOT NULL,
     no_hp VARCHAR(20) NOT NULL UNIQUE,
-    email VARCHAR(100) DEFAULT '',
     alamat TEXT NOT NULL
 );
 
@@ -38,7 +37,8 @@ CREATE TABLE IF NOT EXISTS transaksi (
     alamat_pengantaran TEXT NOT NULL,
     catatan TEXT,
     total DECIMAL(12,2) NOT NULL DEFAULT 0,
-    status_pembayaran VARCHAR(50) NOT NULL DEFAULT 'Perlu Pelunasan',
+    status_pembayaran ENUM('DP', 'Lunas') NOT NULL DEFAULT 'DP',
+    status_pesanan ENUM('Aktif', 'Selesai', 'Dibatalkan') NOT NULL DEFAULT 'Aktif',
     FOREIGN KEY (id_user) REFERENCES users(id)
         ON UPDATE CASCADE ON DELETE RESTRICT,
     FOREIGN KEY (id_pelanggan) REFERENCES pelanggan(id)
@@ -62,13 +62,15 @@ CREATE TABLE IF NOT EXISTS pembayaran (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_transaksi INT NOT NULL,
     id_user INT NOT NULL,
-    jenis VARCHAR(20) NOT NULL,
+    jenis ENUM('DP', 'Pelunasan', 'Pembayaran Penuh') NOT NULL,
     jumlah DECIMAL(12,2) NOT NULL,
-    metode VARCHAR(30) NOT NULL,
+    metode ENUM('Tunai', 'Transfer', 'QRIS') NOT NULL,
     tanggal_bayar TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (id_transaksi) REFERENCES transaksi(id)
         ON UPDATE CASCADE ON DELETE CASCADE,
     FOREIGN KEY (id_user) REFERENCES users(id)
         ON UPDATE CASCADE ON DELETE RESTRICT
 );
+
+
 
