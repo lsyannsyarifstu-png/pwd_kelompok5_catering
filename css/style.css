@@ -1,3 +1,4 @@
+﻿﻿/* Tata Letak Grid (Form Pelanggan, Pembayaran dan Card Menu) */
 /* Tambahan CSS oleh Anggota 2 (Fitur Menu) */
 /* Aturan dasar, navbar, kartu, tombol, tabel, dan footer sudah dibuat oleh Anggota 1 */
 
@@ -219,4 +220,14 @@ th { background-color: #1b5e20; color: #fff; }
 
 .menu { list-style: none; flex-wrap: wrap; gap: 16px; }
 .menu a { color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 4px; }
+.menu a:hover, .menu a.aktif { background-color: #2e7d32; }
+
+/* Halaman Nota Pesanan (Cetak nota) */
+.nota-header { text-align: center; border-bottom: 1px solid #ccc; padding-bottom: 12px; margin-bottom: 16px; }
+.nota-bagian { margin-bottom: 10px; }
+.nota-baris { justify-content: space-between; margin-bottom: 6px; }
+/* Pengaturan Cetak Nota */
+@media print {
+    .no-print { display: none; }
+}
 .menu a:hover, .menu a.aktif { background-color: #2e7d32; }
