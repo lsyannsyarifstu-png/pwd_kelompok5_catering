@@ -1,6 +1,4 @@
-<<<<<<< Updated upstream
-=======
-/* Tata Letak Grid (Form Pelanggan, Pembayaran dan Card Menu) */
+﻿/* Tata Letak Grid (Form Pelanggan, Pembayaran dan Card Menu) */
 .grid-2, .grid-3, .menu-grid { display: grid; gap: 14px; }
 .grid-2 { grid-template-columns: repeat(2, 1fr); }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
@@ -219,4 +217,3 @@ th { background-color: #1b5e20; color: #fff; }
 @media print {
     .no-print { display: none; }
 }
->>>>>>> Stashed changes
